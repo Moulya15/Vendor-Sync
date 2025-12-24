@@ -1,0 +1,204 @@
+/* CSS Variables for VendorSync */
+
+:root {
+  /* Primary Colors */
+  --primary-main: #1976d2;
+  --primary-light: #42a5f5;
+  --primary-dark: #1565c0;
+
+  /* Secondary Colors */
+  --secondary-main: #dc004e;
+  --secondary-light: #ff5983;
+  --secondary-dark: #9a0036;
+
+  /* Status Colors */
+  --status-pending: #ff9800;
+  --status-preparing: #2196f3;
+  --status-ready: #4caf50;
+  --status-picked-up: #9c27b0;
+  --status-cancelled: #f44336;
+
+  /* Success, Warning, Error */
+  --success-main: #4caf50;
+  --success-light: #81c784;
+  --success-dark: #388e3c;
+
+  --warning-main: #ff9800;
+  --warning-light: #ffb74d;
+  --warning-dark: #f57c00;
+
+  --error-main: #f44336;
+  --error-light: #e57373;
+  --error-dark: #d32f2f;
+
+  --info-main: #2196f3;
+  --info-light: #64b5f6;
+  --info-dark: #1976d2;
+
+  /* Neutral Colors */
+  --grey-50: #fafafa;
+  --grey-100: #f5f5f5;
+  --grey-200: #eeeeee;
+  --grey-300: #e0e0e0;
+  --grey-400: #bdbdbd;
+  --grey-500: #9e9e9e;
+  --grey-600: #757575;
+  --grey-700: #616161;
+  --grey-800: #424242;
+  --grey-900: #212121;
+
+  /* Text Colors */
+  --text-primary: rgba(0, 0, 0, 0.87);
+  --text-secondary: rgba(0, 0, 0, 0.6);
+  --text-disabled: rgba(0, 0, 0, 0.38);
+  --text-hint: rgba(0, 0, 0, 0.38);
+
+  /* Background Colors */
+  --background-default: #f5f5f5;
+  --background-paper: #ffffff;
+
+  /* Spacing */
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 32px;
+  --spacing-xxl: 48px;
+
+  /* Border Radius */
+  --border-radius-sm: 4px;
+  --border-radius-md: 8px;
+  --border-radius-lg: 12px;
+  --border-radius-xl: 16px;
+  --border-radius-round: 50%;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.12), 0 1px 2px rgba(0, 0, 0, 0.24);
+  --shadow-md: 0 3px 6px rgba(0, 0, 0, 0.16), 0 3px 6px rgba(0, 0, 0, 0.23);
+  --shadow-lg: 0 10px 20px rgba(0, 0, 0, 0.19), 0 6px 6px rgba(0, 0, 0, 0.23);
+  --shadow-xl: 0 14px 28px rgba(0, 0, 0, 0.25), 0 10px 10px rgba(0, 0, 0, 0.22);
+
+  /* Typography */
+  --font-family: 'Roboto', 'Helvetica', 'Arial', sans-serif;
+  --font-weight-light: 300;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-bold: 700;
+
+  /* Font Sizes */
+  --font-size-xs: 0.75rem;    /* 12px */
+  --font-size-sm: 0.875rem;   /* 14px */
+  --font-size-base: 1rem;     /* 16px */
+  --font-size-lg: 1.125rem;   /* 18px */
+  --font-size-xl: 1.25rem;    /* 20px */
+  --font-size-2xl: 1.5rem;    /* 24px */
+  --font-size-3xl: 2rem;      /* 32px */
+  --font-size-4xl: 2.5rem;    /* 40px */
+
+  /* Line Heights */
+  --line-height-tight: 1.25;
+  --line-height-normal: 1.5;
+  --line-height-relaxed: 1.75;
+
+  /* Transitions */
+  --transition-fast: 0.15s ease-in-out;
+  --transition-normal: 0.3s ease-in-out;
+  --transition-slow: 0.5s ease-in-out;
+
+  /* Z-Index Scale */
+  --z-index-dropdown: 1000;
+  --z-index-sticky: 1010;
+  --z-index-fixed: 1020;
+  --z-index-modal-backdrop: 1030;
+  --z-index-modal: 1040;
+  --z-index-popover: 1050;
+  --z-index-tooltip: 1060;
+  --z-index-toast: 1070;
+
+  /* Breakpoints */
+  --breakpoint-xs: 0px;
+  --breakpoint-sm: 600px;
+  --breakpoint-md: 960px;
+  --breakpoint-lg: 1280px;
+  --breakpoint-xl: 1920px;
+
+  /* Container Max Widths */
+  --container-sm: 600px;
+  --container-md: 960px;
+  --container-lg: 1280px;
+  --container-xl: 1920px;
+
+  /* Common Dimensions */
+  --navbar-height: 64px;
+  --footer-height: 80px;
+  --sidebar-width: 240px;
+  --sidebar-collapsed-width: 64px;
+
+  /* Form Elements */
+  --input-height: 56px;
+  --button-height: 36px;
+  --button-height-large: 42px;
+
+  /* Card Dimensions */
+  --card-padding: var(--spacing-lg);
+  --card-margin: var(--spacing-md);
+
+  /* Product Card */
+  --product-card-width: 280px;
+  --product-image-height: 200px;
+
+  /* Order Status Colors (specific to status chips) */
+  --status-pending-bg: #fff3cd;
+  --status-pending-text: #856404;
+  --status-preparing-bg: #d1ecf1;
+  --status-preparing-text: #0c5460;
+  --status-ready-bg: #d4edda;
+  --status-ready-text: #155724;
+  --status-picked-up-bg: #cce5ff;
+  --status-picked-up-text: #004085;
+  --status-cancelled-bg: #f8d7da;
+  --status-cancelled-text: #721c24;
+}
+
+/* Dark Theme Variables (optional for future implementation) */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --text-primary: rgba(255, 255, 255, 0.87);
+    --text-secondary: rgba(255, 255, 255, 0.6);
+    --text-disabled: rgba(255, 255, 255, 0.38);
+    --text-hint: rgba(255, 255, 255, 0.38);
+
+    --background-default: #121212;
+    --background-paper: #1e1e1e;
+
+    --grey-50: #424242;
+    --grey-100: #616161;
+    --grey-200: #757575;
+    --grey-300: #9e9e9e;
+    --grey-400: #bdbdbd;
+    --grey-500: #e0e0e0;
+    --grey-600: #eeeeee;
+    --grey-700: #f5f5f5;
+    --grey-800: #fafafa;
+    --grey-900: #ffffff;
+  }
+}
+
+/* High Contrast Mode Support */
+@media (prefers-contrast: high) {
+  :root {
+    --shadow-sm: 0 0 0 1px var(--grey-300);
+    --shadow-md: 0 0 0 2px var(--grey-400);
+    --shadow-lg: 0 0 0 3px var(--grey-500);
+    --shadow-xl: 0 0 0 4px var(--grey-600);
+  }
+}
+
+/* Reduced Motion Support */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --transition-fast: 0s;
+    --transition-normal: 0s;
+    --transition-slow: 0s;
+  }
+}
