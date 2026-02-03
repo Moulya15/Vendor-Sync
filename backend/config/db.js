@@ -66,8 +66,11 @@ import mongoose from 'mongoose';
 
 const connectDB = async () => {
   try {
-    const conn = await mongoose.connect(process.env.MONGODB_URI);
-
+    const conn = await mongoose.connect(process.env.MONGO_URI);
+    // await mongoose.connect(process.env.MONGO_URI);
+ 
+// console.log("MONGO_URI =", process.env.MONGO_URI);
+// console.log("DB ENV CHECK:", process.env.MONGO_URI);
     console.log(`MongoDB Connected: ${conn.connection.host}`);
 
     // Create initial admin user if doesn't exist
@@ -96,7 +99,7 @@ const createInitialAdmin = async () => {
         name: 'System Administrator',
         email: 'admin@vendorsync.com',
         password: hashedPassword,
-        role: 'admin',
+        // role: 'admin',
         isApproved: true, // Optional, if your schema has this field
       });
 

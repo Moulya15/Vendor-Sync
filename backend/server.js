@@ -1,11 +1,19 @@
 
 
 
-import express from 'express';
+const result = dotenv.config();
+console.log("dotenv result:", result);
 
+
+
+
+
+import express from 'express';
 
 import cors from 'cors';
 import dotenv from 'dotenv';
+// Load environment variables
+dotenv.config();
 import connectDB from './config/db.js';
 import { errorHandler } from './middleware/errorHandler.js';
 
@@ -16,8 +24,10 @@ import vendorRoutes from './routes/vendors.js';
 import adminRoutes from './routes/admin.js';
 import orderRoutes from './routes/orders.js';
 
-// Load environment variables
-dotenv.config();
+
+
+
+
 
 // Connect to database
 connectDB();
