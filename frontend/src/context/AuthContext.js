@@ -105,13 +105,23 @@ export const AuthProvider = ({ children }) => {
         dispatch({ type: AUTH_ACTIONS.AUTH_SUCCESS, payload: { user: data.user, token: data.token } });
         return { success: true };
       } else {
-        dispatch({ type: AUTH_ACTIONS.AUTH_FAIL, payload: message || 'Registration failed' });
-        return { success: false, error: message };
+        const errorMessage = message || 'Registration failed';
+        dispatch({ type: AUTH_ACTIONS.AUTH_FAIL, payload: errorMessage });
+        return { 
+          success: false, 
+          error: errorMessage,
+          errors: response.data.errors || null
+        };
       }
     } catch (error) {
-      const errorMessage = error.response?.data?.message || 'Registration failed';
+      const errorData = error.response?.data || {};
+      const errorMessage = errorData.message || 'Registration failed';
       dispatch({ type: AUTH_ACTIONS.AUTH_FAIL, payload: errorMessage });
-      return { success: false, error: errorMessage };
+      return { 
+        success: false, 
+        error: errorMessage,
+        errors: errorData.errors || null
+      };
     }
   };
 

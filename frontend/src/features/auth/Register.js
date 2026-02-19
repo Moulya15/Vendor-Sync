@@ -14,7 +14,7 @@ import FileUpload from '../../components/common/FileUpload';
 
 const Register = () => {
   const navigate = useNavigate();
-  const { error, clearError } = useAuth();
+  const { error, clearError, register: registerUser } = useAuth();
   const [isLoading, setIsLoading] = useState(false);
   const [businessLicense, setBusinessLicense] = useState(null);
   const [fileError, setFileError] = useState(null);
@@ -37,40 +37,47 @@ const Register = () => {
 
     setIsLoading(true);
     try {
-      // Build FormData for multipart/form-data POST
-      const formData = new FormData();
-      Object.entries(values).forEach(([key, val]) => {
-        formData.append(key, val);
+      // Remove confirmPassword from userData as it's not needed on backend
+      const { confirmPassword, ...userData } = values;
+      
+      // Filter out empty strings for optional fields to avoid validation issues
+      Object.keys(userData).forEach(key => {
+        if (userData[key] === '' || userData[key] === null) {
+          delete userData[key];
+        }
       });
-      if (values.role === 'vendor' && businessLicense) {
-        formData.append('businessLicense', businessLicense); // **Critical: field name**
-      }
-
-      // Call API directly here (if you use a context or mutation, adapt accordingly)
-      const res = await fetch('/api/auth/register', {
-        method: 'POST',
-        body: formData,
-      });
-
-      const result = await res.json();
+      
+      // Use AuthContext's register function which handles API calls properly
+      const result = await registerUser(userData, businessLicense);
 
       if (result.success) {
         navigate('/dashboard');
       } else {
-        if (result?.errors && Array.isArray(result.errors)) {
+        // Handle field-specific validation errors
+        if (result.errors && Array.isArray(result.errors)) {
           result.errors.forEach(err => {
-            if (err.field === 'email') {
-              setFieldError('email', err.message);
+            if (err.field) {
+              if (err.field === 'businessLicense') {
+                setFileError(err.message);
+              } else {
+                setFieldError(err.field, err.message);
+              }
             }
           });
-          // Show file-specific error from backend
-          const fileErr = result.errors.find(e => e.field === 'businessLicense');
-          if (fileErr) setFileError(fileErr.message);
-        } else if (result.message) {
-          alert(result.message || 'Registration failed');
+        } else if (result.error) {
+          // General error message - check if it's field-specific
+          if (result.error.toLowerCase().includes('email')) {
+            setFieldError('email', result.error);
+          } else if (result.error.toLowerCase().includes('business license')) {
+            setFileError(result.error);
+          } else {
+            // General error is already shown via AuthContext error state
+            console.error('Registration failed:', result.error);
+          }
         }
       }
     } catch (e) {
+      console.error('Registration error:', e);
       alert('An unexpected error occurred. Please try again.');
     } finally {
       setIsLoading(false);
