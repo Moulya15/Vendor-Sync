@@ -99,8 +99,8 @@ const createInitialAdmin = async () => {
         name: 'System Administrator',
         email: 'admin@vendorsync.com',
         password: hashedPassword,
-        // role: 'admin',
-        isApproved: true, // Optional, if your schema has this field
+        role: 'admin',
+        isApproved: true,
       });
 
       console.log('Initial admin user created: admin@vendorsync.com / admin123456');

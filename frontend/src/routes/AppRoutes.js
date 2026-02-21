@@ -299,6 +299,7 @@
 
 import React from "react";
 import { Routes, Route, Navigate } from "react-router-dom";
+import { Box } from "@mui/material";
 import { useAuth } from "../context/AuthContext";
 import Navbar from "../components/layout/Navbar";
 import Footer from "../components/layout/Footer";
@@ -352,7 +353,15 @@ const AppRoutes = () => {
   return (
     <>
       <Navbar />
-      <Routes>
+      <Box
+        component="main"
+        sx={{
+          paddingTop: { xs: 9, sm: 10 },
+          minHeight: "calc(100vh - 160px)",
+          flex: 1,
+        }}
+      >
+        <Routes>
         {/* Public routes */}
         <Route
           path="/"
@@ -540,7 +549,8 @@ const AppRoutes = () => {
         {/* Shared routes */}
         <Route path="/unauthorized" element={<Unauthorized />} />
         <Route path="*" element={<NotFound />} />
-      </Routes>
+        </Routes>
+      </Box>
       <Footer />
     </>
   );
